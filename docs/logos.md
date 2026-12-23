@@ -56,7 +56,7 @@ Canada_CAN_wordmark_away.png
 Canada_CAN_home.png
 ```
 
-Any subset of the variants is valid. Compact UI falls back across `main` / `small` / `insig` / `wordmark` only — `alt`, `throwback`, `home`, and `away` are extra looks shown on the team/nation page, not substitutes in tables. `_home` / `_away` can stand alone (a venue version of the main mark) or suffix another type (`wordmark_away`). If **all** variants are absent, the API sets `logo_missing: true` and the app shows a warning banner.
+Any subset of the variants is valid. Compact UI falls back across `main` / `small` / `insig` / `wordmark` only — `alt`, `throwback`, `home`, and `away` are extra looks shown on the team/nation page, not substitutes in tables. `_home` / `_away` can stand alone (a venue version of the main mark) or suffix another type (`wordmark_away`). For nations, a stored abbreviation is only a lookup hint: if it misses, resolution retries by nation name, so a differing abbreviation in the filename does not cause a false missing-logo warning. If **all** variants are absent, the API sets `logo_missing: true` and the app shows a warning banner.
 
 ### League filenames
 

@@ -104,6 +104,44 @@ def test_nations_logo_folder_resolves_variants(tmp_path, monkeypatch):
     clear_logo_caches()
 
 
+def test_nation_logo_retries_without_database_abbreviation(tmp_path, monkeypatch):
+    """A mismatched database abbreviation must not hide a nation logo."""
+    from backend import logo_utils
+    from backend.config import get_settings
+
+    nations_dir = tmp_path / "logos" / "nations"
+    nations_dir.mkdir(parents=True)
+    (nations_dir / "Afghanistan_AFG_d32011_007a36.png").write_bytes(b"png")
+
+    settings = get_settings()
+    monkeypatch.setattr(settings, "static_dir", tmp_path)
+    clear_logo_caches()
+
+    cached_resolver = logo_utils._resolve_logo_variants_cached
+    calls = []
+
+    def resolve_with_mismatched_database_abbreviation(folder, name, nick_name=None):
+        calls.append(nick_name)
+        if folder == "nations" and nick_name == "OLD":
+            return {}
+        return cached_resolver(folder, name, nick_name)
+
+    monkeypatch.setattr(
+        logo_utils,
+        "_resolve_logo_variants_cached",
+        resolve_with_mismatched_database_abbreviation,
+    )
+    try:
+        variants = resolve_logo_variants("nations", "Afghanistan", "OLD")
+
+        assert variants["main"].endswith("Afghanistan_AFG_d32011_007a36.png")
+        assert logo_fully_missing("nations", "Afghanistan", "OLD") is False
+        assert calls[:2] == ["OLD", None]
+    finally:
+        monkeypatch.undo()
+        clear_logo_caches()
+
+
 def test_alt_and_throwback_variants_resolve(tmp_path, monkeypatch):
     """_alt / _throwback files classify as their own variants, not as main."""
     from backend.config import get_settings

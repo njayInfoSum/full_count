@@ -538,7 +538,10 @@ def resolve_logo_variants(
     _logo_dir_listing(base_dir)
     cleaned_name = _clean_logo_label(name) or ""
     cleaned_nick = _clean_logo_label(nick_name)
-    return _resolve_logo_variants_cached(folder, cleaned_name, cleaned_nick)
+    variants = _resolve_logo_variants_cached(folder, cleaned_name, cleaned_nick)
+    if variants or folder != "nations" or not cleaned_nick:
+        return variants
+    return _resolve_logo_variants_cached(folder, cleaned_name, None)
 
 
 resolve_logo_variants.cache_clear = clear_logo_caches  # type: ignore[attr-defined]

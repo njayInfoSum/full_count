@@ -26,12 +26,12 @@ npm run dev -- --host 127.0.0.1 --port 5173
 2. Change files under `src/` → save → browser updates (HMR)
 3. Prefer editing pages/components/CSS; leave `start-dev` running so `/api` and `/static` stay proxied to the backend
 
-| Path | Role |
-|------|------|
-| `src/App.jsx` | Shell, routes |
-| `src/pages/` | Screens |
-| `src/components/` | Shared UI |
-| `src/index.css`, `src/lib/skins.js` | Theme / tokens |
-| `vite.config.js` | Dev server; `/api` + `/static` → :8000 |
+| Path                                    | Role                                        |
+| --------------------------------------- | ------------------------------------------- |
+| `src/App.jsx`                         | Shell, routes                               |
+| `src/pages/`                          | Screens                                     |
+| `src/components/`                     | Shared UI                                   |
+| `src/index.css`, `src/lib/skins.js` | Theme / tokens                              |
+| `vite.config.js`                      | Dev server; `/api` + `/static` → :8000 |
 
 Full runbook: [`docs/frontend-edit-loop.md`](../docs/frontend-edit-loop.md).
